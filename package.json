@@ -2,11 +2,13 @@
   "name": "jcb",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lint-watcher": "node ./scripts/lint-watcher.js"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -18,8 +20,10 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "debounce": "^4.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "globby": "^16.2.4",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
