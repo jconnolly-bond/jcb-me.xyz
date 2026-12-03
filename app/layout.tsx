@@ -12,9 +12,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "JCB";
+const DESCRIPTION = "Jacob Connolly-Bond personal website";
+
 export const metadata: Metadata = {
-  title: "JCB",
-  description: "Jacob Connolly-Bond personal website",
+  title: TITLE,
+  description: DESCRIPTION,
   icons: {
     icon: [
       { url: "/icons/favicon-32x32.png", type: "image/png", sizes: "32x32" },
@@ -23,6 +26,13 @@ export const metadata: Metadata = {
       { url: "/icons/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
     ],
     apple: "/icons//apple-touch-icon.png",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.jcb-me.xyz/",
+    type: "website",
+    images: [{ url: "/icons/android-chrome-512x512.png", width: 512, height: 512 }],
   },
 };
 
