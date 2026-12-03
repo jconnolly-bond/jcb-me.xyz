@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://www.jcb-me.xyz/",
     type: "website",
-    images: [{ url: "/icons/android-chrome-512x512.png", width: 512, height: 512 }],
+    images: [{ url: "https://www.jcb-me.xyz/site-image-512x512.png", width: 512, height: 512 }],
   },
 };
 
