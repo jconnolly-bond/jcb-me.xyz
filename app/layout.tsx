@@ -13,16 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'JCB',
-  description: 'Jacob Connolly-Bond personal website',
+  title: "JCB",
+  description: "Jacob Connolly-Bond personal website",
   icons: {
     icon: [
-      { url: '/icons/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/icons/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
-      { url: '/icons/android-chrome-192x192.png', type: 'image/png', sizes: '192x192' },
-      { url: '/icons/android-chrome-512x512.png', type: 'image/png', sizes: '512x512' },
+      { url: "/icons/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icons/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/icons/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: '/icons//apple-touch-icon.png',
+    apple: "/icons//apple-touch-icon.png",
   },
 };
 
