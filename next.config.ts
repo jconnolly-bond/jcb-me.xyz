@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Allow usual page extensions as well as markdown support
+  pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,4 +16,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({
+  // Allow both .md and .mdx files
+  extension: /\.(md|mdx)$/,
+});
+
+export default withMDX(nextConfig);
