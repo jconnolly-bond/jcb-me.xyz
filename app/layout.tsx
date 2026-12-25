@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const robotoSans = Roboto({
+  variable: "--font-roboto-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
 });
 
-const TITLE = "JCB";
-const DESCRIPTION = "Jacob Connolly-Bond personal website";
+const TITLE: string = "JCB";
+const DESCRIPTION: string = "Jacob Connolly-Bond personal website";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,8 +37,10 @@ export const metadata: Metadata = {
 };
 
 const Layout = ({ children }: LayoutProps<"/">) => (
-  <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-    <body className="min-h-full flex flex-col">{children}</body>
+  <html lang="en" className={`${robotoSans.variable} ${robotoMono.variable}`}>
+    <body className="antialiased font-sans">
+      <main>{children}</main>
+    </body>
   </html>
 );
 
