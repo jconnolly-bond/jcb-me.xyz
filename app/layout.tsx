@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Roboto, Roboto_Mono } from "next/font/google";
+
+import ThemeProvider from "@/app/components/theme/theme-provider";
+
 import "./globals.css";
 
 const robotoSans = Roboto({
@@ -37,9 +40,11 @@ export const metadata: Metadata = {
 };
 
 const Layout = ({ children }: LayoutProps<"/">) => (
-  <html lang="en" className={`${robotoSans.variable} ${robotoMono.variable}`}>
+  <html lang="en" className={`${robotoSans.variable} ${robotoMono.variable}`} suppressHydrationWarning>
     <body className="antialiased font-sans">
+      <ThemeProvider enableSystem>
       <main>{children}</main>
+      </ThemeProvider>
     </body>
   </html>
 );
