@@ -115,7 +115,7 @@ const Orbiter = ({ href = "/", colour = 0xffffff, bgColour = 0x000000, phi = Mat
         <lineGeometry />
         <lineMaterial color={colour} linewidth={2} />
       </line2>
-      <TextBillboard label={href.replace("/", "")} position={new Vector3(0, 2.5, 0)} colour={colour} outlineColour={bgColour} />
+      <TextBillboard label={href.replace("/", "")} position={new Vector3(0, 0.5, 0)} colour={colour} outlineColour={bgColour} />
     </mesh>
   );
 };
