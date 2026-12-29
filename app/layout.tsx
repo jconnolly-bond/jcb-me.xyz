@@ -44,8 +44,8 @@ const Layout = ({ children }: LayoutProps<"/">) => (
   <html lang="en" className={`${robotoSans.variable} ${robotoMono.variable}`} suppressHydrationWarning>
     <body className="antialiased font-sans">
       <ThemeProvider enableSystem>
-        <ThemeSwitcher className="fixed top-5 right-5" />
         <main>{children}</main>
+        <ThemeSwitcher className="fixed top-5 right-5" />
       </ThemeProvider>
     </body>
   </html>
