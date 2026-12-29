@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Roboto_Serif } from "next/font/google";
 
 import ThemeProvider from "@/app/components/theme/theme-provider";
 import ThemeSwitcher from "@/app/components/theme/theme-switcher";
 
 import "./globals.css";
 
-const robotoSans = localFont({
-  src: "../public/fonts/Roboto-VariableFont_wdth,wght.ttf",
+const robotoSans = Roboto_Serif({
   variable: "--font-roboto-sans",
+  subsets: ["latin"],
 });
 
 const TITLE: string = "JCB";
