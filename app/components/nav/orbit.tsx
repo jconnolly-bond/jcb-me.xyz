@@ -13,9 +13,10 @@ const ThemeColours = {
   [ThemeOptions.Dark]: 0xd4d4d8,
 } as const satisfies Record<keyof Theme, Color>;
 
+type Link = { href: string, hardLink?: boolean };
 interface Props {
-  /** List of hrefs used for links  */
-  links: Array<string>;
+  /** Array of link objects to create as orbiting links  */
+  links: Array<Link>;
 }
 
 const Orbit = ({ links }: Props) => {
@@ -34,12 +35,12 @@ const Orbit = ({ links }: Props) => {
     <mesh ref={meshRef} position-y={10} rotation-x={0.4}>
       <sphereGeometry args={[2]} />
       <meshBasicMaterial color={colour} />
-      {links.map((href, index) => {
+      {links.map(({ href, hardLink = false }, index) => {
         // Space out orbiters equally
         const theta: number = (index / links.length) * (Math.PI * 2);
         const phi: number = Math.PI / 2;
         return (
-          <Orbiter key={href} href={href} colour={colour} bgColour={bgColour} theta={theta} phi={phi} />
+          <Orbiter key={href} href={href} hardLink={hardLink} colour={colour} bgColour={bgColour} theta={theta} phi={phi} />
         );
       })}
     </mesh>
