@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Roboto, Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import ThemeProvider from "@/app/components/theme/theme-provider";
 import ThemeSwitcher from "@/app/components/theme/theme-switcher";
 
 import "./globals.css";
 
-const robotoSans = Roboto({
+const robotoSans = localFont({
+  src: "../public/fonts/Roboto-VariableFont_wdth,wght.ttf",
   variable: "--font-roboto-sans",
-  subsets: ["latin"],
-});
-
-const robotoMono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
 });
 
 const TITLE: string = "JCB";
@@ -41,11 +36,11 @@ export const metadata: Metadata = {
 };
 
 const Layout = ({ children }: LayoutProps<"/">) => (
-  <html lang="en" className={`${robotoSans.variable} ${robotoMono.variable}`} suppressHydrationWarning>
+  <html lang="en" className={`${robotoSans.variable}`} suppressHydrationWarning>
     <body className="antialiased font-sans">
       <ThemeProvider enableSystem>
-        <ThemeSwitcher className="fixed top-5 right-5" />
         <main>{children}</main>
+        <ThemeSwitcher className="fixed top-5 right-5" />
       </ThemeProvider>
     </body>
   </html>

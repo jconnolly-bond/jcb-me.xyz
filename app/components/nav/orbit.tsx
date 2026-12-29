@@ -1,0 +1,49 @@
+"use client";
+
+import { useRef } from "react";
+import { useTheme } from "next-themes";
+import { Mesh } from "three";
+import { Color, useFrame } from "@react-three/fiber";
+
+import { Theme, ThemeOptions } from "@/app/components/theme/theme-provider";
+import Orbiter from "@/app/components/nav/orbiter";
+
+const ThemeColours = {
+  [ThemeOptions.Light]: 0x1c1917,
+  [ThemeOptions.Dark]: 0xd4d4d8,
+} as const satisfies Record<keyof Theme, Color>;
+
+interface Props {
+  /** List of hrefs used for links  */
+  links: Array<string>;
+}
+
+const Orbit = ({ links }: Props) => {
+
+  const { resolvedTheme } = useTheme();
+  const meshRef = useRef<Mesh>(null!);
+
+  const colour: Color = ThemeColours[resolvedTheme as keyof Theme];
+  const bgColour: Color = resolvedTheme === ThemeOptions.Light ? ThemeColours[ThemeOptions.Dark] : ThemeColours[ThemeOptions.Light];
+
+  useFrame((state, delta) => {
+    meshRef.current.rotation.y += 0.1 * delta;
+  });
+
+  return (
+    <mesh ref={meshRef} position-y={10} rotation-x={0.4}>
+      <sphereGeometry args={[2]} />
+      <meshBasicMaterial color={colour} />
+      {links.map((href, index) => {
+        // Space out orbiters equally
+        const theta: number = (index / links.length) * (Math.PI * 2);
+        const phi: number = Math.PI / 2;
+        return (
+          <Orbiter key={href} href={href} colour={colour} bgColour={bgColour} theta={theta} phi={phi} />
+        );
+      })}
+    </mesh>
+  );
+};
+
+export default Orbit;

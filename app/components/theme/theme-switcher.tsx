@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 
 interface Props {
   /** Classname for styling ThemeSwitcher container div */
-  className: string;
+  className?: string;
 }
 
 const iconClassName: string = "w-5 h-5 m-auto";

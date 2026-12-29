@@ -8,6 +8,7 @@ const myConfig = [{
     "prefer-const": "warn",
     "func-style": "warn",
     "prefer-arrow-callback": "warn",
+    "no-console": "warn",
     "@stylistic/semi": "error",
     "@stylistic/indent": ["warn", 2],
     "@stylistic/quotes": ["warn", "double"],
