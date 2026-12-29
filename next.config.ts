@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  redirects: () => [
+    {
+      source: "/github",
+      destination: "https://github.com/jconnolly-bond",
+      permanent: false,
+    },
+    {
+      source: "/linkedin",
+      destination: "https://www.linkedin.com/in/jacobcb/",
+      permanent: false,
+    },
+  ],
 };
 
 const withMDX = createMDX({
