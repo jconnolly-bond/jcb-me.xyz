@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Roboto_Serif } from "next/font/google";
+import { Roboto } from "next/font/google";
 
 import ThemeProvider from "@/app/components/theme/theme-provider";
 import ThemeSwitcher from "@/app/components/theme/theme-switcher";
+import NavProvider from "@/app/components/nav/nav-provider";
+import NavSwitcher from "@/app/components/nav/nav-switcher";
 
 import "./globals.css";
 
-const robotoSans = Roboto_Serif({
+const robotoSans = Roboto({
   variable: "--font-roboto-sans",
   subsets: ["latin"],
 });
@@ -39,8 +41,13 @@ const Layout = ({ children }: LayoutProps<"/">) => (
   <html lang="en" className={`${robotoSans.variable}`} suppressHydrationWarning>
     <body className="antialiased font-sans">
       <ThemeProvider enableSystem>
-        <main>{children}</main>
-        <ThemeSwitcher className="fixed top-5 right-5" />
+        <NavProvider>
+          <main>{children}</main>
+          <div className="fixed top-4 right-4 flex gap-2">
+            <ThemeSwitcher />
+            <NavSwitcher />
+          </div>
+        </NavProvider>
       </ThemeProvider>
     </body>
   </html>
