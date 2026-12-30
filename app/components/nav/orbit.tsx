@@ -37,14 +37,14 @@ const Orbit = ({ links }: Props) => {
     <mesh ref={meshRef} position-y={10} rotation-x={0.4}>
       <sphereGeometry args={[2]} />
       <meshBasicMaterial color={colour} />
-      <mesh ref={ringRef} rotation-x={-Math.PI / 2} rotation-y={-Math.PI / 8}>
+      <mesh ref={ringRef} rotation-x={-Math.PI / 2} rotation-y={Math.PI / 8}>
         <torusGeometry args={[21, 0.1, 256]} />
         <meshBasicMaterial color={colour} side={DoubleSide} transparent opacity={0.25} />
       </mesh>
       {links.map(({ href, hardLink = false }, index) => {
         // Space out orbiters equally
         const theta: number = (index / links.length) * (Math.PI * 2);
-        const phi: number = Math.PI / 2;
+        const phi: number = index % 2 ? Math.PI * 0.3 : Math.PI * 0.7;
         return (
           <Orbiter key={href} href={href} hardLink={hardLink} colour={colour} bgColour={bgColour} theta={theta} phi={phi} />
         );
