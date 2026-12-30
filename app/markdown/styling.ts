@@ -1,6 +1,6 @@
 // Commmon classes for styling markdown pages
 export const markdownClasses: string = `
-  max-w-full
+  max-w-300
   w-screen
   p-6
   prose
