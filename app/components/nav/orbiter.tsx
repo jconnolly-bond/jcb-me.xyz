@@ -18,6 +18,8 @@ declare module "@react-three/fiber" {
   }
 }
 
+const SHOW_DEBUG: boolean = false;
+
 interface Props {
   /** href defining page to navigate to on click */
   href?: string;
@@ -124,6 +126,11 @@ const Orbiter = ({ href = "/", hardLink = false, colour = 0xffffff, bgColour = 0
         <lineMaterial color={colour} linewidth={2} />
       </line2>
       <TextBillboard label={href.replace("/", "")} position={new Vector3(0, 0.5, 0)} colour={colour} outlineColour={bgColour} />
+      {/* Larger hidden mesh to increase clickable area */}
+      <mesh scale={3} >
+        <sphereGeometry />
+        <meshBasicMaterial transparent color="red" opacity={0.5} visible={SHOW_DEBUG} />
+      </mesh>
     </mesh>
   );
 };
