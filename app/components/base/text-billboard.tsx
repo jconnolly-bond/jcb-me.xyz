@@ -22,7 +22,7 @@ const TextBillboard = ({ position = new Vector3(), label = "", colour = 0xffffff
       anchorY="bottom"
       color={colour}
       outlineColor={outlineColour}
-      outlineWidth={0.2}
+      outlineWidth={0.1}
       fontSize={4}
     >
       {label}

@@ -1,0 +1,6 @@
+/* Custom class to implement Tailwindcss' broken transition-[opacity, filter] class */
+.custom-transition {
+  transition-property: opacity, filter;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
