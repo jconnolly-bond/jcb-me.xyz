@@ -46,12 +46,13 @@ const NavMenu = ({ error, resetErrorBoundary }: Props) => {
         border-secondary
         p-15
         pr-20
-        pb-20
+        pb-18
     `}
     >
       <ul>
-        <li><Link className="text-foreground text-xl" href="/" onClick={reset} prefetch={false}>home</Link></li>
-        <li><Link className="text-foreground text-xl" href="/cv" onClick={reset} prefetch={false}>cv</Link></li>
+        <li><Link className="text-foreground text-xl" href="/" onClick={reset}>home</Link></li>
+        <li><Link className="text-foreground text-xl" href="/projects" onClick={reset}>projects</Link></li>
+        <li><Link className="text-foreground text-xl" href="/cv" onClick={reset}>cv</Link></li>
         <li><a className="text-foreground text-xl cursor-pointer" onClick={hardNavigate("/github")}>github</a></li>
         <li><a className="text-foreground text-xl cursor-pointer" onClick={hardNavigate("/linkedin")}>linkedin</a></li>
       </ul>

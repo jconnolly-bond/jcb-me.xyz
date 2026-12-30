@@ -5,6 +5,7 @@ const Page = () => (
     <div
       className={`
         max-w-300
+        w-screen
         p-6
         prose
         prose-standard
