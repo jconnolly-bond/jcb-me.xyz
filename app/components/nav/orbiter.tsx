@@ -29,6 +29,8 @@ interface Props {
   theta?: number,
   /** Polar angle in radians from y-axis, π/2 is the midpoint between poles*/
   phi?: number,
+  /** Whether to navigate direction to href via window.location instead of app router */
+  hardLink?: boolean,
 }
 
 const VelocityScalar: number = 25 as const;
@@ -40,7 +42,7 @@ const generateVelocity = (): number => {
   return MathUtils.randFloat(VelocityScalar * 0.75, VelocityScalar * 1.25);
 };
 
-const Orbiter = ({ href = "/", colour = 0xffffff, bgColour = 0x000000, phi = Math.PI / 2, theta = 0 }: Props) => {
+const Orbiter = ({ href = "/", hardLink = false, colour = 0xffffff, bgColour = 0x000000, phi = Math.PI / 2, theta = 0 }: Props) => {
 
   const router = useRouter();
 
@@ -55,11 +57,17 @@ const Orbiter = ({ href = "/", colour = 0xffffff, bgColour = 0x000000, phi = Mat
   const position = useMemo(() => new Vector3().setFromSphericalCoords(MidDistance, phi, theta), [phi, theta]);
 
   useEffect(() => {
-    // router.prefetch(href);
-  }, [router, href]);
+    if (!hardLink) return;
+    router.prefetch(href);
+  }, [router, href, hardLink]);
 
-  const navigate = () => {
-    router.push(href);
+  const navigate = (event: PointerEvent) => {
+    event.stopPropagation();
+    if (hardLink) {
+      window.location.href = href;
+    } else {
+      router.push(href);
+    }
   };
 
   useFrame((state, delta) => {
@@ -115,7 +123,7 @@ const Orbiter = ({ href = "/", colour = 0xffffff, bgColour = 0x000000, phi = Mat
         <lineGeometry />
         <lineMaterial color={colour} linewidth={2} />
       </line2>
-      <TextBillboard label={href.replace("/", "")} position={new Vector3(0, 2.5, 0)} colour={colour} outlineColour={bgColour} />
+      <TextBillboard label={href.replace("/", "")} position={new Vector3(0, 0.5, 0)} colour={colour} outlineColour={bgColour} />
     </mesh>
   );
 };

@@ -18,10 +18,11 @@ interface Props {
 const TextBillboard = ({ position = new Vector3(), label = "", colour = 0xffffff, outlineColour = 0x000000 }: Props) => (
   <Billboard position={position} follow lockX={false} lockY={false} lockZ={false}>
     <Text
-      font={"/fonts/Roboto-VariableFont_wdth,wght.ttf"}
+      font={"/fonts/Roboto-Regular.ttf"}
+      anchorY="bottom"
       color={colour}
       outlineColor={outlineColour}
-      outlineWidth={0.2}
+      outlineWidth={0.1}
       fontSize={4}
     >
       {label}
