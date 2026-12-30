@@ -1,7 +1,12 @@
-import Nav from "@/app/components/nav/nav";
+import { ErrorBoundary } from "react-error-boundary";
+
+import InteractiveNav from "@/app/components/nav/interactive-nav";
+import NavMenu from "@/app/components/nav/nav-menu";
 
 const Home = () => (
-  <Nav />
+  <ErrorBoundary fallbackRender={NavMenu}>
+    <InteractiveNav />
+  </ErrorBoundary>
 );
 
 export default Home;
