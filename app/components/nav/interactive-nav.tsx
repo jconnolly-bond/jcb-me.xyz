@@ -25,6 +25,9 @@ const InteractiveNav = () => {
     // Set cursor style to grab on mount
     // Allows cursor state to be more easily set by other components
     document.body.style.cursor = "grab";
+    return () => {
+      document.body.style.cursor = "auto";
+    };
   }, []);
 
   return (
