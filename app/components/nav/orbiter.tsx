@@ -59,7 +59,7 @@ const Orbiter = ({ href = "/", hardLink = false, colour = 0xffffff, bgColour = 0
   const position = useMemo(() => new Vector3().setFromSphericalCoords(MidDistance, phi, theta), [phi, theta]);
 
   useEffect(() => {
-    if (!hardLink) return;
+    if (hardLink) return;
     router.prefetch(href);
   }, [router, href, hardLink]);
 
